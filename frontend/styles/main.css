@@ -1,0 +1,113 @@
+/* Main Stylesheet for Sprint Manager Pro */
+
+:root {
+    --primary-color: #3B82F6;
+    --secondary-color: #10B981;
+    --danger-color: #EF4444;
+    --warning-color: #F59E0B;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.view-container {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-card {
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.priority-p1 { border-left: 4px solid #EF4444; }
+.priority-p2 { border-left: 4px solid #F59E0B; }
+.priority-p3 { border-left: 4px solid #3B82F6; }
+.priority-p4 { border-left: 4px solid #10B981; }
+.priority-p5 { border-left: 4px solid #6B7280; }
+
+.sprint-card {
+    transition: all 0.2s;
+}
+
+.sprint-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.status-planning { background-color: #DBEAFE; color: #1E40AF; }
+.status-active { background-color: #D1FAE5; color: #065F46; }
+.status-completed { background-color: #E5E7EB; color: #374151; }
+.status-archived { background-color: #F3F4F6; color: #6B7280; }
+
+.kanban-column {
+    min-height: 500px;
+}
+
+.nav-btn {
+    transition: all 0.2s;
+}
+
+.nav-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+    .status-planning { background-color: #1E3A8A; color: #BFDBFE; }
+    .status-active { background-color: #064E3B; color: #A7F3D0; }
+    .status-completed { background-color: #1F2937; color: #D1D5DB; }
+    .status-archived { background-color: #111827; color: #9CA3AF; }
+}
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Toast notifications */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s ease-out;
+    z-index: 1000;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.toast-success { background-color: #10B981; color: white; }
+.toast-error { background-color: #EF4444; color: white; }
+.toast-info { background-color: #3B82F6; color: white; }
