@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint Manager Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">Sprint Manager Pro</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showView('dashboard')" class="nav-btn px-4 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-home mr-2"></i>Dashboard
+                    </button>
+                    <button onclick="showView('kanban')" class="nav-btn px-4 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-columns mr-2"></i>Kanban
+                    </button>
+                    <button onclick="showView('sprints')" class="nav-btn px-4 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-calendar-alt mr-2"></i>Sprints
+                    </button>
+                    <button onclick="showView('projects')" class="nav-btn px-4 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-folder mr-2"></i>Projects
+                    </button>
+                    <button onclick="showView('analytics')" class="nav-btn px-4 py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-chart-line mr-2"></i>Analytics
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view-container">
+            <h2 class="text-3xl font-bold mb-6 dark:text-white">Dashboard</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 dark:bg-blue-900">
+                            <i class="fas fa-tasks text-blue-600 dark:text-blue-400 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Total Tasks</p>
+                            <p id="total-tasks" class="text-2xl font-bold dark:text-white">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 dark:bg-green-900">
+                            <i class="fas fa-check-circle text-green-600 dark:text-green-400 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">Completed</p>
+                            <p id="completed-tasks" class="text-2xl font-bold dark:text-white">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 dark:bg-yellow-900">
+                            <i class="fas fa-spinner text-yellow-600 dark:text-yellow-400 text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-500 dark:text-gray-400 text-sm">In Progress</p>
+                            <p id="in-progress-tasks" class="text-2xl font-bold dark:text-white">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white">Active Sprint</h3>
+                    <div id="active-sprint-info"></div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white">Recent Tasks</h3>
+                    <div id="recent-tasks-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kanban View -->
+        <div id="kanban-view" class="view-container hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold dark:text-white">Kanban Board</h2>
+                <button onclick="showCreateTaskModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    <i class="fas fa-plus mr-2"></i>New Task
+                </button>
+            </div>
+            <div class="flex space-x-4 overflow-x-auto pb-4">
+                <div class="kanban-column bg-gray-200 dark:bg-gray-700 rounded-lg p-4 min-w-[300px]">
+                    <h3 class="font-bold mb-4 text-lg dark:text-white">Backlog</h3>
+                    <div id="backlog-column" class="space-y-3 min-h-[200px]"></div>
+                </div>
+                <div class="kanban-column bg-gray-200 dark:bg-gray-700 rounded-lg p-4 min-w-[300px]">
+                    <h3 class="font-bold mb-4 text-lg dark:text-white">To Do</h3>
+                    <div id="todo-column" class="space-y-3 min-h-[200px]"></div>
+                </div>
+                <div class="kanban-column bg-gray-200 dark:bg-gray-700 rounded-lg p-4 min-w-[300px]">
+                    <h3 class="font-bold mb-4 text-lg dark:text-white">In Progress</h3>
+                    <div id="in_progress-column" class="space-y-3 min-h-[200px]"></div>
+                </div>
+                <div class="kanban-column bg-gray-200 dark:bg-gray-700 rounded-lg p-4 min-w-[300px]">
+                    <h3 class="font-bold mb-4 text-lg dark:text-white">Testing</h3>
+                    <div id="testing-column" class="space-y-3 min-h-[200px]"></div>
+                </div>
+                <div class="kanban-column bg-gray-200 dark:bg-gray-700 rounded-lg p-4 min-w-[300px]">
+                    <h3 class="font-bold mb-4 text-lg dark:text-white">Done</h3>
+                    <div id="done-column" class="space-y-3 min-h-[200px]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sprints View -->
+        <div id="sprints-view" class="view-container hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold dark:text-white">Sprints</h2>
+                <button onclick="showCreateSprintModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    <i class="fas fa-plus mr-2"></i>New Sprint
+                </button>
+            </div>
+            <div id="sprints-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Projects View -->
+        <div id="projects-view" class="view-container hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold dark:text-white">Projects</h2>
+                <button onclick="showCreateProjectModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    <i class="fas fa-plus mr-2"></i>New Project
+                </button>
+            </div>
+            <div id="projects-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Analytics View -->
+        <div id="analytics-view" class="view-container hidden">
+            <h2 class="text-3xl font-bold mb-6 dark:text-white">Analytics</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white">Velocity Tracking</h3>
+                    <div id="velocity-chart"></div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                    <h3 class="text-xl font-bold mb-4 dark:text-white">Tag Distribution</h3>
+                    <div id="tag-stats"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="/src/api.js"></script>
+    <script src="/src/app.js"></script>
+</body>
+</html>
